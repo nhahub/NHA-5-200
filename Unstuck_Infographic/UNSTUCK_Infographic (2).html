@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNSTUCK — إنفوجرافيك المشروع</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", "Tahoma", Arial, sans-serif;
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(ellipse 65% 50% at 20% 0%, rgba(245, 239, 198, 0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 85% 15%, rgba(165, 188, 214, 0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 50% 90%, rgba(77, 14, 18, 0.04) 0%, transparent 70%);
+      color: #231815;
+      line-height: 1.6;
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E7E0D6;
+    }
+
+    .top-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #544946;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #059669;
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid #E7E0D6;
+      background: #FFFFFF;
+      color: #231815;
+    }
+
+    .btn:hover {
+      border-color: #4D0E12;
+    }
+
+    .btn-primary {
+      background: #4D0E12;
+      color: #FFFFFF;
+      border-color: #4D0E12;
+    }
+
+    .btn-primary:hover {
+      background: #38090C;
+    }
+
+    /* Card surface */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E7E0D6;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(35, 24, 21, 0.04);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7EA 100%);
+    }
+
+    .hero-text {
+      flex: 1 1 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F5EFC6;
+      border: 1px solid #E5DCB5;
+      color: #4D0E12;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.4;
+      color: #231815;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: #4D0E12;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #4A2E27;
+      max-width: 650px;
+    }
+
+    .kpi-grid {
+      flex: 0 1 280px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1px solid #E7E0D6;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: #786C67;
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #231815;
+    }
+
+    .sec-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #4D0E12;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sec-sub {
+      font-size: 12px;
+      color: #786C67;
+    }
+
+    /* Problem Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .pain-card {
+      background: #FFFFFF;
+      border: 1px solid #E7E0D6;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(35, 24, 21, 0.03);
+    }
+
+    .pain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pain-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #231815;
+    }
+
+    .pain-card p {
+      font-size: 12px;
+      color: #544946;
+      line-height: 1.6;
+    }
+
+    /* 5-Step Journey */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-node {
+      font-family: inherit;
+      text-align: right;
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-node:hover {
+      border-color: #4A2E27;
+      transform: translateY(-2px);
+    }
+
+    .step-node.active {
+      background: #F7EFEF;
+      border-color: #4D0E12;
+      box-shadow: 0 0 0 1px #4D0E12;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E7E0D6;
+      color: #231815;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-node.active .step-badge {
+      background: #4D0E12;
+      color: #FFFFFF;
+    }
+
+    .eng-label {
+      font-size: 11px;
+      color: #786C67;
+      font-weight: 600;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #231815;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: #544946;
+    }
+
+    .spotlight {
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .spotlight-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4D0E12;
+    }
+
+    .spotlight-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #231815;
+      margin-top: 2px;
+    }
+
+    .spotlight-body {
+      font-size: 13px;
+      color: #4A2E27;
+      max-width: 700px;
+      margin-top: 4px;
+    }
+
+    .spotlight-pill {
+      padding: 8px 14px;
+      background: #FFFFFF;
+      border: 1px solid #E7E0D6;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #231815;
+      white-space: nowrap;
+    }
+
+    /* Data Split Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 16px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 12px 0 18px;
+    }
+
+    .donut-svg-box {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .legend-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      font-size: 12px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #E7E0D6;
+    }
+
+    .budget-box {
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Skill Bars */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .skill-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .skill-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .mini-split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #E7E0D6;
+    }
+
+    .mini-box {
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid #E7E0D6;
+      color: #231815;
+    }
+
+    /* Comparison */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .comp-card {
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .comp-card.highlight {
+      background: #F7EFEF;
+      border: 2px solid #4D0E12;
+    }
+
+    .comp-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .comp-card p {
+      font-size: 12px;
+      color: #4A2E27;
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .qa-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #E7E0D6;
+    }
+
+    .qa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .team-card {
+      background: #FAF8F5;
+      border: 1px solid #E7E0D6;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .team-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #231815;
+    }
+
+    .team-role {
+      font-size: 12px;
+      color: #786C67;
+      margin-top: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .grid-4, .steps-grid, .mini-split, .budget-grid { grid-template-columns: 1fr; }
+      .donut-wrap { flex-direction: column; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; background: #FFFFFF; }
+      .card, .pain-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Bar -->
+    <div class="top-bar no-print">
+      <div class="top-badge">
+        <span class="status-dot"></span>
+        <span>مشروع تخرج مبادرة رواد مصر الرقمية (DEPI) — مسار الذكاء الاصطناعي وهندسة البرمجيات</span>
+      </div>
+      <div class="top-actions">
+        <button id="toggleLangBtn" type="button" class="btn">إخفاء التسميات الإنجليزية</button>
+        <button type="button" onclick="window.print()" class="btn btn-primary">طباعة / حفظ كـ PDF</button>
+      </div>
+    </div>
+
+    <!-- 1. Hero -->
+    <header class="card hero">
+      <div class="hero-text">
+        <div class="brand-pill">⚡ UNSTUCK • رادار الفرص الذكي للمستقلين</div>
+        <h1>
+          بدل ما تضيع ساعات في التدوير على شغل،
+          <span>خلّي الفرص المناسبة هي اللي توصل لك.</span>
+        </h1>
+        <p>
+          كل مستقل عارف التعب ده: تفتح ٤ مواقع من الصبح، تتابع مشاريع مكررة، وتكتب عروض تحت ضغط الوقت.
+          <strong>UNSTUCK</strong> بيجمعلك الشغل المناسب لمهاراتك من ٤ منصات في مكان واحد، ويشرحلك ليه كل مشروع مناسب ليك، ويساعدك تكتب عرض مقنع في ثواني — والقرار دايماً في إيدك.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:#4D0E12;">4</div>
+          <div class="kpi-label">منصات عمل حر في شاشة واحدة</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:#059669;">15.4</div>
+          <div class="kpi-label">ساعة بتتوفر أسبوعياً</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:#2A4C73;">718+</div>
+          <div class="kpi-label">فرصة ومشروع متجمعين</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:#B45309;">0%</div>
+          <div class="kpi-label">تكرار في المشاريع</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. The Human Problem -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">1</span>
+          <span>ليه بدأنا الفكرة؟ — وجع يومي بيعيشه كل مستقل</span>
+        </div>
+        <span class="sec-sub">من الواقع اليومي لسوق العمل الحر</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="pain-card">
+          <div class="pain-top" style="color:#B91C1C;">
+            <span>تشتت المنصات</span>
+            <span>🗂️</span>
+          </div>
+          <h3>٤ تبويبات مفتوحة طول اليوم</h3>
+          <p>تنقّل مستمر بين مستقل وخمسات ونفذلي وFreelancer عشان تلحق المشاريع الجديدة أول بأول.</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-top" style="color:#B45309;">
+            <span>وقت ضايع</span>
+            <span>⏳</span>
+          </div>
+          <h3>90 – 180 دقيقة بحث يومياً</h3>
+          <p>ساعات بتروح كل يوم في القراءة والفرز اليدوي بدل ما تتصرف في الشغل الفعلي وتطوير المهارات.</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-top" style="color:#2A4C73;">
+            <span>فرز غير دقيق</span>
+            <span>🎯</span>
+          </div>
+          <h3>فلاتر بحث تقليدية</h3>
+          <p>البحث بالكلمات بس بيفوّت مشاريع قريبة من خبرتك، أو يطلعلك شغل مش مناسب لمستواك وميزانيتك.</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-top" style="color:#4D0E12;">
+            <span>إرهاق العروض</span>
+            <span>✍️</span>
+          </div>
+          <h3>كتابة متكررة تحت ضغط</h3>
+          <p>تأخير نص ساعة في كتابة البروبوزال ممكن يضيع المشروع لصالح حد تاني قدّم أسرع وبصياغة أفضل.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5-Step Human Journey -->
+    <section class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">
+            <span class="sec-num">2</span>
+            <span>رحلتك جوه UNSTUCK: من أول ما ترفع الـ CV لحد ما تبعت عرضك</span>
+          </div>
+          <div class="sec-sub" style="margin-top:4px;">اضغط على أي خطوة عشان تشوف تفاصيلها</div>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="stepsGrid">
+        <button type="button" data-step="0" class="step-node active">
+          <div class="step-top">
+            <span class="step-badge">١</span>
+            <span class="eng-label">Freelance DNA</span>
+          </div>
+          <div class="step-title">ارفع سيرتك الذاتية</div>
+          <div class="step-desc">ملف PDF أو Word وبيطلع مهاراتك تلقائياً</div>
+        </button>
+
+        <button type="button" data-step="1" class="step-node">
+          <div class="step-top">
+            <span class="step-badge">٢</span>
+            <span class="eng-label">Live Radar</span>
+          </div>
+          <div class="step-title">رادار ٤ منصات</div>
+          <div class="step-desc">تجميع المشاريع الجديدة وتنقيتها من التكرار</div>
+        </button>
+
+        <button type="button" data-step="2" class="step-node">
+          <div class="step-top">
+            <span class="step-badge">٣</span>
+            <span class="eng-label">Explainable Match</span>
+          </div>
+          <div class="step-title">توافق مشروح بالأسباب</div>
+          <div class="step-desc">نسبة توافق 0–100% مع سبب واضح لكل مشروع</div>
+        </button>
+
+        <button type="button" data-step="3" class="step-node">
+          <div class="step-top">
+            <span class="step-badge">٤</span>
+            <span class="eng-label">Proposal AI</span>
+          </div>
+          <div class="step-title">صياغة العرض في ثانية</div>
+          <div class="step-desc">٣ نبرات مختلفة بالعربي والإنجليزي بمراجعتك</div>
+        </button>
+
+        <button type="button" data-step="4" class="step-node">
+          <div class="step-top">
+            <span class="step-badge">٥</span>
+            <span class="eng-label">Signals &amp; Rank</span>
+          </div>
+          <div class="step-title">تنبيهات ولوحة صدارة</div>
+          <div class="step-desc">إشعار فوري بالفرص القوية ونقاط تحفيز</div>
+        </button>
+      </div>
+
+      <div class="spotlight">
+        <div>
+          <div id="stepDetailTag" class="spotlight-tag">الخطوة ١ — بناء ملفك الذكي (Freelance DNA)</div>
+          <div id="stepDetailTitle" class="spotlight-title">قراءة فورية للـ CV وتحديد نقاط قوتك</div>
+          <p id="stepDetailBody" class="spotlight-body">
+            اسحب ملف السيرة الذاتية (PDF أو DOCX أو TXT)، والنظام بيستخرج مهاراتك التقنية، مسماك الوظيفي، ومستوى خبرتك من غير ما تضيع وقت في ملء استمارات طويلة — وكمان تقدر تعدّل مهاراتك وحدّك للميزانية في أي وقت.
+          </p>
+        </div>
+        <div id="stepDetailBadge" class="spotlight-pill">PDF • DOCX • TXT</div>
+      </div>
+    </section>
+
+    <!-- 4. Market Pulse & Platform Share -->
+    <section class="split-grid">
+      <!-- Platform Share -->
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">3</span>
+            <span>خريطة المنصات المتكاملة</span>
+          </div>
+          <span class="sec-sub">توزيع الفرص</span>
+        </div>
+
+        <div class="donut-wrap">
+          <div class="donut-svg-box">
+            <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#E7E0D6" stroke-width="14" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#05a894" stroke-width="14" stroke-dasharray="98.3 289" stroke-dashoffset="0" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#ff6854" stroke-width="14" stroke-dasharray="80.9 289" stroke-dashoffset="-98.3" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#7c5cff" stroke-width="14" stroke-dasharray="63.6 289" stroke-dashoffset="-179.2" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#0284c7" stroke-width="14" stroke-dasharray="46.2 289" stroke-dashoffset="-242.8" />
+            </svg>
+            <div class="donut-center">
+              <strong style="font-size:18px;">100%</strong>
+              <span style="font-size:11px;color:#786C67;">تغطية موحدة</span>
+            </div>
+          </div>
+
+          <div class="legend-list">
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#05a894;"></span><span>خمسات (Khamsat)</span></div>
+              <span style="color:#786C67;">34% • ~12 د</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#ff6854;"></span><span>مستقل (Mostaql)</span></div>
+              <span style="color:#786C67;">28% • ~24 د</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#7c5cff;"></span><span>نفذلي (Nafezly)</span></div>
+              <span style="color:#786C67;">22% • ~18 د</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#0284c7;"></span><span>Freelancer</span></div>
+              <span style="color:#786C67;">16% • ~35 د</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:12px;font-weight:700;color:#786C67;margin-bottom:8px;">شرائح ميزانيات المشاريع المرصودة</div>
+        <div class="budget-grid">
+          <div class="budget-box">
+            <div style="font-weight:800;font-size:14px;">38%</div>
+            <div style="color:#544946;">$10 – $50</div>
+            <div style="color:#786C67;">مهام سريعة</div>
+          </div>
+          <div class="budget-box">
+            <div style="font-weight:800;font-size:14px;color:#4D0E12;">44%</div>
+            <div style="color:#544946;">$100 – $500</div>
+            <div style="color:#786C67;">مشاريع متوسطة</div>
+          </div>
+          <div class="budget-box">
+            <div style="font-weight:800;font-size:14px;color:#059669;">18%</div>
+            <div style="color:#544946;">$500 – $2.5K+</div>
+            <div style="color:#786C67;">مشاريع متكاملة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Pulse Top Skills -->
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">4</span>
+            <span>نبض السوق (Market Pulse): أكتر المهارات المطلوبة</span>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:#059669;">نمو +45% في Python وAI</span>
+        </div>
+
+        <div class="skills-list">
+          <div>
+            <div class="skill-row-top">
+              <strong>React &amp; Frontend Interfaces</strong>
+              <span style="color:#786C67;">89% طلب <strong style="color:#059669;">(+28%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:89%;background:#4D0E12;"></div></div>
+          </div>
+
+          <div>
+            <div class="skill-row-top">
+              <strong>Python &amp; Backend Scripting</strong>
+              <span style="color:#786C67;">82% طلب <strong style="color:#059669;">(+45%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:82%;background:#2A4C73;"></div></div>
+          </div>
+
+          <div>
+            <div class="skill-row-top">
+              <strong>n8n &amp; Workflow Automation</strong>
+              <span style="color:#786C67;">76% طلب <strong style="color:#059669;">(+38%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:76%;background:#05a894;"></div></div>
+          </div>
+
+          <div>
+            <div class="skill-row-top">
+              <strong>UI/UX &amp; Figma Design</strong>
+              <span style="color:#786C67;">71% طلب <strong style="color:#059669;">(+19%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:71%;background:#7c5cff;"></div></div>
+          </div>
+
+          <div>
+            <div class="skill-row-top">
+              <strong>FastAPI / Node.js APIs</strong>
+              <span style="color:#786C67;">64% طلب <strong style="color:#059669;">(+31%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:64%;background:#ff6854;"></div></div>
+          </div>
+
+          <div>
+            <div class="skill-row-top">
+              <strong>Arabic UX &amp; Localization</strong>
+              <span style="color:#786C67;">58% طلب <strong style="color:#059669;">(+14%)</strong></span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:58%;background:#4A2E27;"></div></div>
+          </div>
+        </div>
+
+        <div class="mini-split">
+          <div class="mini-box">
+            <div style="font-size:12px;font-weight:700;">٣ نبرات ذكية لصياغة العرض</div>
+            <div class="tag-row">
+              <span class="chip">تركيز على القيمة</span>
+              <span class="chip">مباشر وسريع</span>
+              <span class="chip">أسلوب الخبير</span>
+            </div>
+          </div>
+          <div class="mini-box">
+            <div style="font-size:12px;font-weight:700;">نظام التحفيز والصدارة</div>
+            <div style="font-size:12px;color:#544946;margin-top:6px;">
+              +20 نقطة لكل مهارة • +50 للتقديم • +30 لإنشاء عرض
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Human-in-the-loop Comparison -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">5</span>
+          <span>الفرق بين الطريقة التقليدية وبين UNSTUCK</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="comp-card">
+          <h3 style="color:#786C67;">التصفح اليدوي بين المنصات</h3>
+          <p>مشاريع مبعثرة في ٤ مواقع مختلفة، بحث بكلمات سطحية، وإهدار ساعتين إلى ٣ ساعات يومياً قبل ما تبدأ شغلك الأساسي.</p>
+        </div>
+
+        <div class="comp-card">
+          <h3 style="color:#786C67;">أدوات التقديم التلقائي العشوائي</h3>
+          <p>بتبعت عروض مكررة من غير ما تتأكد من توافق المهارات، وده بيضعف فرص القبول وممكن يضر سمعة حسابك عند العملاء.</p>
+        </div>
+
+        <div class="comp-card highlight">
+          <h3 style="color:#4D0E12;">أسلوب UNSTUCK (تحكّم بشري ذكي)</h3>
+          <p>تجميع موحد، شرح واضح للمهارات المطابقة والناقصة، واقتراح عرض مخصص بلغتك — مع مراجعتك وموافقتك دايماً قبل التقديم.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Quality & Team -->
+    <footer class="card">
+      <div class="qa-bar">
+        <div>
+          <div style="font-size:15px;font-weight:800;">موثوقية المنظومة وتجربة المستخدم</div>
+          <p style="font-size:12px;color:#544946;margin-top:4px;">
+            تم التحقق من كل مسارات التطبيق — من قراءة الـ CV وحساب التوافق لحد توليد العروض والإشعارات — باجتياز ١٦ اختباراً وظيفياً متكاملاً بنسبة ١٠٠٪.
+          </p>
+        </div>
+        <div class="qa-pill">
+          <span>✓</span>
+          <span>16 / 16 اختبار ناجح</span>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:10px;">
+        <div style="font-size:14px;font-weight:800;">فريق العمل — مشروع تخرج مبادرة رواد مصر الرقمية (DEPI)</div>
+        <span class="sec-sub">مسار الذكاء الاصطناعي وهندسة البرمجيات</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="team-card">
+          <div class="team-name">أحمد محمد سعد الشحات</div>
+          <div class="team-role">قيادة الفريق وهندسة الذكاء الاصطناعي والأتمتة</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">آية السيد عبد الفضيل</div>
+          <div class="team-role">هندسة البيانات وتطوير الواجهة الخلفية والمنطق البرمجي</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">سميرة علي عبد الغفار</div>
+          <div class="team-role">تصميم تجربة المستخدم وتطوير الواجهة التفاعلية</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">إيمان أحمد المتولي محمد</div>
+          <div class="team-role">تجميع بيانات المنصات وضمان الجودة والاختبارات</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const STEPS_DATA = [
+      {
+        tag: "الخطوة ١ — بناء ملفك الذكي (Freelance DNA)",
+        title: "قراءة فورية للـ CV وتحديد نقاط قوتك",
+        body: "اسحب ملف السيرة الذاتية (PDF أو DOCX أو TXT)، والنظام بيستخرج مهاراتك التقنية، مسماك الوظيفي، ومستوى خبرتك من غير ما تضيع وقت في ملء استمارات طويلة — وكمان تقدر تعدّل مهاراتك وحدّك الأدنى للميزانية في أي وقت.",
+        badge: "PDF • DOCX • TXT"
+      },
+      {
+        tag: "الخطوة ٢ — رادار الفرص (4 منصات في مكان واحد)",
+        title: "متابعة مستمرة لخمسات ومستقل ونفذلي وFreelancer",
+        body: "بدل ما تفتح ٤ تبويبات وتعمل Refresh طول اليوم، الرادار بيجمعلك المشاريع الجديدة أول بأول في شاشة واحدة منظمة مع فلترة حسب الميزانية والمنصة ومنع أي مشروع مكرر.",
+        badge: "0% تكرار للمشاريع"
+      },
+      {
+        tag: "الخطوة ٣ — مطابقة بشفافية (Explainable Match)",
+        title: "تعرف ليه المشروع مناسب ليك قبل ما تضيع وقتك",
+        body: "كل فرصة بتاخد نسبة توافق دقيقة (من 0 لـ 100%) مع تفصيل واضح: إيه المهارات المتوفرة عندك، إيه المهارات الناقصة، وهل ميزانية المشروع مناسبة ليك، عشان تركز على الفرص اللي فرص فوزك فيها عالية.",
+        badge: "Match Score 0–100%"
+      },
+      {
+        tag: "الخطوة ٤ — مولد العروض (AI Proposal Generator)",
+        title: "مسودة عرض جاهزة ومقنعة بأسلوبك",
+        body: "اختار اللغة (عربي أو إنجليزي) والنبرة اللي تفضلها (تركيز على القيمة، مباشر وسريع، أو أسلوب الخبير) واحصل على عرض مخصص لتفاصيل المشروع في ثانية، تراجعه وتعدّل فيه براحتك قبل ما تبعته.",
+        badge: "عربي • English | ٣ نبرات"
+      },
+      {
+        tag: "الخطوة ٥ — التنبيهات ولوحة الصدارة (Signals & Leaderboard)",
+        title: "خليك أول واحد يوصله الشغل الصح",
+        body: "بمجرد ما ينزل مشروع مطابق لمهاراتك بيوصلك تنبيه فوري في الإشارات وعبر البريد الإلكتروني، ومع كل مهارة أو عرض جديد بتجمع نقاط وتترقى في لوحة الصدارة من Aspiring Talent لحد Master Elite.",
+        badge: "إشعارات فورية + شارات"
+      }
+    ];
+
+    const stepNodes = document.querySelectorAll(".step-node");
+    const tagEl = document.getElementById("stepDetailTag");
+    const titleEl = document.getElementById("stepDetailTitle");
+    const bodyEl = document.getElementById("stepDetailBody");
+    const badgeEl = document.getElementById("stepDetailBadge");
+
+    stepNodes.forEach(node => {
+      node.addEventListener("click", () => {
+        const idx = Number(node.dataset.step);
+        const data = STEPS_DATA[idx];
+        stepNodes.forEach(n => n.classList.remove("active"));
+        node.classList.add("active");
+        tagEl.textContent = data.tag;
+        titleEl.textContent = data.title;
+        bodyEl.textContent = data.body;
+        badgeEl.textContent = data.badge;
+      });
+    });
+
+    let showEng = true;
+    const toggleLangBtn = document.getElementById("toggleLangBtn");
+    const engLabels = document.querySelectorAll(".eng-label");
+    toggleLangBtn.addEventListener("click", () => {
+      showEng = !showEng;
+      engLabels.forEach(el => {
+        el.style.display = showEng ? "" : "none";
+      });
+      toggleLangBtn.textContent = showEng ? "إخفاء التسميات الإنجليزية" : "عرض التسميات الإنجليزية";
+    });
+  </script>
+</body>
+</html>
